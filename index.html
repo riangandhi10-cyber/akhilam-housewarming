@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0b0806">
 <title>Akhilam · Housewarming Invitation</title>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js","locked")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -207,6 +207,36 @@
   .cd-static{font-family:var(--script);font-size:clamp(36px,8vw,48px);color:var(--gold-hi);margin:50px 0 0}
   /* background music: native player only where scripts don't run; tap prompt otherwise */
   #bgm{display:none}
+
+  /* ---------- OPENING COVER ---------- */
+  .js.locked, .js.locked body{overflow:hidden;height:100%}
+  .js.locked .hero, .js.locked .hero *{animation-play-state:paused!important}
+  .cover{position:fixed;inset:0;z-index:10000;cursor:pointer}
+  .js .cover.js-only{display:block!important}
+  .js .cover.gone.js-only, .cover.gone{display:none!important}
+  .door{position:absolute;top:0;bottom:0;width:50.2%;transition:transform 1.25s cubic-bezier(.7,0,.25,1);
+    background:radial-gradient(ellipse 120% 70% at 100% 45%, rgba(212,166,74,.20), transparent 60%), radial-gradient(ellipse at 50% 120%, rgba(122,31,31,.45), transparent 60%), var(--ink)}
+  .door.left{left:0;box-shadow:inset -1px 0 0 rgba(212,166,74,.25)}
+  .door.right{right:0;transform-origin:right;background:radial-gradient(ellipse 120% 70% at 0% 45%, rgba(212,166,74,.20), transparent 60%), radial-gradient(ellipse at 50% 120%, rgba(122,31,31,.45), transparent 60%), var(--ink);
+    box-shadow:inset 1px 0 0 rgba(212,166,74,.25)}
+  .cover.open .door.left{transform:translateX(-101%);box-shadow:inset -2px 0 0 var(--gold)}
+  .cover.open .door.right{transform:translateX(101%);box-shadow:inset 2px 0 0 var(--gold)}
+  .cover-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;transition:opacity .45s ease,transform .6s ease}
+  .cover.open .cover-inner{opacity:0;transform:scale(.96)}
+  .cover.open{pointer-events:none}
+  .c-mantra{font-family:var(--deva);font-size:clamp(18px,2.6vw,22px);margin:0 0 16px}
+  .c-arch{width:max(150px,min(56vw,260px,calc((100svh - 400px) * .635)));border-radius:50% 50% 8px 8px / 34% 34% 8px 8px;padding:7px;
+    background:linear-gradient(145deg,var(--gold-hi),var(--gold-lo) 35%,var(--gold) 60%,var(--gold-lo));box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 60px rgba(212,166,74,.3)}
+  .c-arch img{width:100%;aspect-ratio:628/989;object-fit:cover;border-radius:50% 50% 3px 3px / 33% 33% 3px 3px}
+  .c-invited{font-style:italic;font-size:clamp(17px,2.2vw,20px);color:#e6d6b4;margin:22px 0 0}
+  .c-brand{font-family:var(--script);font-size:clamp(56px,10vw,84px);line-height:1.05;margin:2px 0 18px}
+  .c-open{font-family:var(--caps);letter-spacing:.22em;font-size:14px;text-transform:uppercase;color:#1b1206;border:0;cursor:pointer;min-height:52px;padding:0 34px;border-radius:999px;
+    background:linear-gradient(135deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));box-shadow:0 12px 34px rgba(212,166,74,.35);animation:tipGlow 2.2s ease-in-out infinite}
+  .c-open:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+  @keyframes tipGlow{0%,100%{box-shadow:0 12px 34px rgba(212,166,74,.30),0 0 0 0 rgba(246,220,143,.5)}50%{box-shadow:0 12px 34px rgba(212,166,74,.45),0 0 0 12px rgba(246,220,143,0)}}
+  .c-note{font-family:var(--caps);font-size:11px;letter-spacing:.3em;color:#a8916a;margin:14px 0 0;text-transform:uppercase}
+  .js.locked .mute{visibility:hidden}
+  #petals{z-index:10001}
   /* mute button (top) */
   .mute{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:9999;height:44px;padding:0 16px 0 12px;border-radius:999px;
     border:1px solid var(--gold);background:rgba(11,8,6,.88);color:var(--gold-hi);cursor:pointer;align-items:center;gap:8px;
@@ -244,6 +274,17 @@
 
 <audio id="bgm" src="assets/song.mp3" loop preload="auto" playsinline></audio>
 <div id="petals" aria-hidden="true"><div class="petal loop" style="width:11px;height:9px;left:65.1vw;background:#f2932b;--drift:64px;--spin:-292deg;animation-duration:9.2s;animation-delay:-5.4s"></div><div class="petal loop" style="width:17px;height:14px;left:8.6vw;background:#d4a64a;--drift:-86px;--spin:-295deg;animation-duration:9.7s;animation-delay:-4.1s"></div><div class="petal loop" style="width:16px;height:13px;left:22.3vw;background:#f5c06a;--drift:17px;--spin:-315deg;animation-duration:9.0s;animation-delay:-5.3s"></div><div class="petal loop" style="width:8px;height:7px;left:55.7vw;background:#f7b544;--drift:-42px;--spin:-256deg;animation-duration:9.8s;animation-delay:-1.2s"></div><div class="petal loop" style="width:11px;height:9px;left:18.1vw;background:#c0392b;--drift:14px;--spin:-225deg;animation-duration:14.5s;animation-delay:-1.4s"></div><div class="petal loop" style="width:15px;height:12px;left:61.9vw;background:#d4a64a;--drift:36px;--spin:-52deg;animation-duration:12.5s;animation-delay:-3.9s"></div><div class="petal loop" style="width:14px;height:11px;left:30.0vw;background:#f7b544;--drift:40px;--spin:-184deg;animation-duration:11.6s;animation-delay:-6.7s"></div><div class="petal loop" style="width:13px;height:11px;left:72.9vw;background:#e9781c;--drift:22px;--spin:-307deg;animation-duration:15.0s;animation-delay:-7.7s"></div><div class="petal loop" style="width:10px;height:8px;left:93.3vw;background:#d4a64a;--drift:-92px;--spin:121deg;animation-duration:10.7s;animation-delay:-8.2s"></div><div class="petal loop" style="width:14px;height:11px;left:31.4vw;background:#f5c06a;--drift:-30px;--spin:-2deg;animation-duration:15.0s;animation-delay:-12.0s"></div><div class="petal loop" style="width:9px;height:7px;left:27.0vw;background:#f5c06a;--drift:33px;--spin:-316deg;animation-duration:8.7s;animation-delay:-6.1s"></div><div class="petal loop" style="width:14px;height:12px;left:82.2vw;background:#e9781c;--drift:43px;--spin:279deg;animation-duration:15.9s;animation-delay:-5.5s"></div><div class="petal loop" style="width:17px;height:14px;left:61.1vw;background:#d4a64a;--drift:-88px;--spin:193deg;animation-duration:10.8s;animation-delay:-1.4s"></div><div class="petal loop" style="width:10px;height:8px;left:87.1vw;background:#f2932b;--drift:-67px;--spin:-71deg;animation-duration:11.1s;animation-delay:-3.1s"></div><div class="petal loop" style="width:9px;height:7px;left:55.0vw;background:#f5c06a;--drift:-17px;--spin:-102deg;animation-duration:11.4s;animation-delay:-10.1s"></div><div class="petal loop" style="width:18px;height:14px;left:17.6vw;background:#f7b544;--drift:32px;--spin:-351deg;animation-duration:9.2s;animation-delay:-7.7s"></div><div class="petal loop" style="width:10px;height:8px;left:14.6vw;background:#c0392b;--drift:-26px;--spin:48deg;animation-duration:10.3s;animation-delay:-9.8s"></div><div class="petal loop" style="width:15px;height:12px;left:61.8vw;background:#f5c06a;--drift:48px;--spin:-31deg;animation-duration:12.1s;animation-delay:-10.6s"></div><div class="petal loop" style="width:18px;height:14px;left:55.9vw;background:#d4a64a;--drift:-20px;--spin:-285deg;animation-duration:13.4s;animation-delay:-8.5s"></div><div class="petal loop" style="width:9px;height:7px;left:20.9vw;background:#f7b544;--drift:-78px;--spin:73deg;animation-duration:8.5s;animation-delay:-0.9s"></div><div class="petal loop" style="width:14px;height:11px;left:94.9vw;background:#c0392b;--drift:-95px;--spin:270deg;animation-duration:12.3s;animation-delay:-7.5s"></div><div class="petal loop" style="width:9px;height:8px;left:34.7vw;background:#e9781c;--drift:-5px;--spin:-277deg;animation-duration:10.0s;animation-delay:-4.9s"></div></div>
+<div class="cover js-only" id="cover" role="dialog" aria-modal="true" aria-label="Housewarming invitation cover">
+  <div class="door left" aria-hidden="true"></div><div class="door right" aria-hidden="true"></div>
+  <div class="cover-inner">
+    <p class="c-mantra gold-text">॥ श्री श्रीनाथजी ॥</p>
+    <div class="c-arch"><img src="assets/shrinathji.jpg" alt="Shreenathji artwork"></div>
+    <p class="c-invited">You're invited to the housewarming of</p>
+    <div class="c-brand gold-text">Akhilam</div>
+    <button type="button" class="c-open" id="openBtn">Open Invitation</button>
+    <p class="c-note">&#9835; with music</p>
+  </div>
+</div>
 <button class="mute js-only" id="muteBtn" type="button" aria-label="Mute music" title="Mute music">
   <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
   <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -459,6 +500,23 @@
     ['touchend','click','pointerup','mouseup','keydown'].forEach(function(ev){
       document.addEventListener(ev,kick,{capture:true});
     });
+    // opening cover: the tap that opens the invitation also starts the music
+    var cover=document.getElementById('cover');
+    if(cover){
+      var opened=false;
+      var openCover=function(){
+        if(opened) return; opened=true;
+        soundOn();
+        cover.classList.add('open');
+        document.documentElement.classList.remove('locked');
+        window.scrollTo(0,0);
+        var reduce2=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(function(){cover.classList.add('gone');}, reduce2?0:1300);
+      };
+      cover.addEventListener('click',openCover);
+      cover.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCover(); }});
+      var ob=document.getElementById('openBtn'); if(ob){ try{ob.focus({preventScroll:true});}catch(e){} }
+    }
     if(muteBtn) muteBtn.addEventListener('click',function(){
       userMuted=!userMuted;
       if(userMuted){ bgm.muted=true; wantSound=false; } else { soundOn(); }
